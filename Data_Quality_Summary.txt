@@ -1,0 +1,114 @@
+CUSTOMER CHURN – DATA QUALITY AND EXPLORATORY ANALYSIS
+======================================================
+
+1. OBJECTIVE
+The objective of this task was to inspect, validate, clean, and explore a
+customer churn dataset to identify initial patterns that may help a fictional
+subscription team decide which customer groups to contact first to reduce
+avoidable churn.
+
+2. DATASET OVERVIEW
+- Dataset: customer_churn_sample.csv
+- Total records: 15
+- Total columns: 11
+
+Columns:
+- CustomerID
+- Gender
+- Age
+- TenureMonths
+- SubscriptionType
+- MonthlyCharges
+- TotalCharges
+- ContractType
+- SupportTickets
+- PaymentMethod
+- Churn
+
+3. DATA QUALITY ASSESSMENT
+The dataset was profiled for data types, missing values, duplicate records,
+unique customer IDs, numerical summaries, invalid values, and possible
+outliers.
+
+Validation results:
+- Missing values: 0
+- Duplicate rows: 0
+- Unique customer IDs: 15
+- Invalid ages (Age <= 0): 0
+- Invalid tenure values (TenureMonths < 0): 0
+- Invalid monthly charges (MonthlyCharges <= 0): 0
+- Invalid support ticket counts (SupportTickets < 0): 0
+- Incorrect TotalCharges calculations: 0
+- Numerical outliers flagged by the IQR method: 0
+
+4. CLEANING DECISIONS
+- No missing values were found, so no missing-value imputation was required.
+- No duplicate rows were found, so no duplicate records were removed.
+- The validation checks found no invalid values in the checked fields.
+- TotalCharges matched MonthlyCharges multiplied by TenureMonths for all
+  records, after rounding to two decimal places.
+- No numerical values were flagged as outliers by the IQR method.
+- No records were deleted or altered based on these checks.
+- A cleaned copy of the dataset was created and exported as
+  cleaned_customer_churn.csv.
+
+5. EXPLORATORY DATA ANALYSIS (EDA)
+Overall churn:
+- Churned customers: 7
+- Retained customers: 8
+- Overall churn rate: 46.67%
+- Retention rate: 53.33%
+
+Churn by contract type:
+- Month-to-Month: 7 customers; 7 churned; churn rate 100%.
+- One Year: 4 customers; 0 churned; churn rate 0%.
+- Two Year: 4 customers; 0 churned; churn rate 0%.
+
+Churn by subscription type:
+- Basic: 5 churned and 2 retained.
+- Pro: 2 churned and 2 retained.
+- Enterprise: 0 churned and 4 retained.
+
+Support tickets:
+- The median number of support tickets was 4 for churned customers and
+  1 for retained customers.
+
+Customer tenure:
+- The median tenure was approximately 6 months for churned customers and
+  approximately 27 months for retained customers.
+
+6. BUSINESS INSIGHTS AND RECOMMENDATIONS
+In this sample, Month-to-Month customers had the highest churn proportion.
+Churned customers also showed higher median support-ticket counts and lower
+median tenure than retained customers.
+
+The fictional subscription team could:
+- Prioritise reviewing Month-to-Month customers for retention outreach.
+- Investigate support issues reported by customers with multiple tickets.
+- Review the early customer experience and onboarding process for customers
+  with shorter tenure.
+- Test suitable retention offers and measure their impact over time.
+
+These are suggested areas for further investigation, not proof that contract
+type, support tickets, or tenure cause churn.
+
+7. LIMITATIONS
+- The dataset contains only 15 synthetic customer records.
+- The results are descriptive and should not be generalised to the full
+  customer population.
+- The observed patterns do not establish causation.
+- Findings should be rechecked using a larger, representative dataset and
+  additional observation periods.
+
+8. CONCLUSION
+The customer churn dataset was successfully profiled, validated, and explored.
+No missing values, duplicate rows, checked invalid values, or IQR outliers
+were identified. A cleaned CSV file was exported. The exploratory analysis
+identified patterns involving contract type, subscription type, support
+tickets, and customer tenure that may help guide further customer-retention
+investigation.
+
+DELIVERABLE
+- Customer_Churn_Data_Quality_Analysis.ipynb
+- cleaned_customer_churn.csv
+- Data_Quality_Summary.txt
